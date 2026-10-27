@@ -1,0 +1,33 @@
+# ── Python ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environment ──────────────────────────────────
+venv/
+env/
+.venv/
+.env/
+
+# ── Sensitive / generated data ───────────────────────────
+backend/data/users.json
+gui/pages/.auth_cache.json
+
+# ── Runtime output (large / case-specific) ───────────────
+backend/recovered_deleted/
+backend/reports/
+backend/uploads/
+
+# ── OS / editor ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Logs ────────────────────────────────────────────────
+*.log

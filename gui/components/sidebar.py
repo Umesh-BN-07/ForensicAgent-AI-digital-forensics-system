@@ -42,3 +42,14 @@ class Sidebar(ctk.CTkFrame):
             padx=20,
             pady=8
         )
+        deleted_files = ctk.CTkButton(
+            self,
+            text="Deleted Files",
+            command=master.show_deleted_files
+        )
+
+        deleted_files.pack(
+            fill="x",
+            padx=20,
+            pady=8
+        )
