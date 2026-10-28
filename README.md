@@ -167,8 +167,11 @@ source .venv/bin/activate
 
 ```bash
 cd backend
-pip install -r requirements.txt
+pip install -r requirements.txt reportlab scikit-learn
 ```
+
+The backend uses ReportLab to generate reports and scikit-learn for anomaly
+detection. These packages are installed alongside the other backend dependencies.
 
 ### 3. Install the spaCy language model
 
@@ -185,6 +188,20 @@ python -m spacy download en_core_web_sm
 ```
 
 If the model is not installed, the NLP feature will fail at runtime.
+
+### Account and API security
+
+There is no built-in default investigator account. Start the backend and create
+an account from the GUI's registration screen. Passwords must be at least 12
+characters long. The API requires the bearer token returned at sign-in for
+investigation, evidence, and deleted-file operations; tokens expire after eight
+hours and are invalidated when you sign out or restart the backend.
+
+The backend binds to `127.0.0.1` and does not allow cross-origin browser
+requests by default. If a separate web frontend needs API access, set
+`FORENSICAGENT_ALLOWED_ORIGINS` to a comma-separated list of exact trusted
+origins before starting the backend. Do not use `*` for deployed applications.
+The Flask development debugger is disabled.
 
 ---
 
@@ -255,6 +272,10 @@ POST /api/nlp/analyze
 ```
 Sends raw text to the NLP detector and returns risk score and keywords.
 
+Except for the health check and authentication endpoints, API requests require
+an `Authorization: Bearer <token>` header obtained from `/api/auth/login` or
+`/api/auth/register`.
+
 ---
 
 ## Example data
@@ -293,7 +314,7 @@ This project does not currently declare a specific license in the repository. If
 
 ```bash
 cd backend
-pip install -r requirements.txt
+pip install -r requirements.txt reportlab scikit-learn
 python -m spacy download en_core_web_sm
 python app.py
 ```
@@ -313,4 +334,3 @@ python main.py
 - If the NLP section fails, install the spaCy model again.
 - If report generation fails, ensure the backend reports folder is writable.
 - If a folder analysis fails, verify the archive contains a valid folder structure and no unsafe traversal paths.
-
